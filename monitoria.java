@@ -1,39 +1,20 @@
 import java.util.Scanner;
 
-/**
- * SISTEMA DE MONITORIA ACADÊMICA (console)
- *
- * Usa apenas: Scanner, String, int, vetores, matrizes, if/else, switch,
- * for, while e métodos. Sem ArrayList, sem banco de dados.
- *
- * Para compilar:  javac -encoding UTF-8 SistemaMonitoria.java
- * Para executar:  java SistemaMonitoria
- */
 public class MONITORIA{
 
-    // ======================================================================
-    // CONSTANTES (limites dos vetores e matrizes)
-    // ======================================================================
+    // Limites do sistema
     static final int MAX_MONITORES = 20;      // quantidade máxima de monitores
     static final int MAX_MATERIAS = 5;        // matérias por monitor
     static final int MAX_HORARIOS = 10;       // horários por monitor
     static final int MAX_SOLICITACOES = 50;   // solicitações de alunos
 
-    // Vetores com textos fixos usados nos menus
     static final String[] DIAS = {"Segunda-feira", "Terça-feira", "Quarta-feira",
                                   "Quinta-feira", "Sexta-feira", "Sábado"};
-    // posição 1 = Presencial, 2 = Online, 3 = Ambas (posição 0 não é usada)
     static final String[] MODALIDADES = {"", "Presencial", "Online", "Ambas"};
 
     static Scanner entrada = new Scanner(System.in);
 
-    // ======================================================================
-    // "BANCO DE DADOS" EM MEMÓRIA
-    // O monitor de índice i usa a posição i em TODAS as estruturas abaixo.
-    // Esse índice em comum é o que relaciona os dados.
-    // ======================================================================
-
-    // --- Monitores ---
+    // Dados dos monitores
     static String[] monitorNomes = new String[MAX_MONITORES];                       // vetor: nomes
     static String[][] monitorMaterias = new String[MAX_MONITORES][MAX_MATERIAS];    // matriz: [monitor][matéria]
     static int[] monitorQtdMaterias = new int[MAX_MONITORES];                       // quantas matérias cada um tem
@@ -42,7 +23,7 @@ public class MONITORIA{
     static int[] monitorModalidade = new int[MAX_MONITORES];                        // 1, 2 ou 3
     static int totalMonitores = 0;                                                  // contador de monitores
 
-    // --- Solicitações dos alunos ---
+    // Dados das solicitações dos alunos
     static String[] solAluno = new String[MAX_SOLICITACOES];
     static String[] solMateria = new String[MAX_SOLICITACOES];
     static int[] solMonitor = new int[MAX_SOLICITACOES];       // índice do monitor escolhido
@@ -50,9 +31,6 @@ public class MONITORIA{
     static int[] solModalidade = new int[MAX_SOLICITACOES];    // 1 = Presencial, 2 = Online
     static int totalSolicitacoes = 0;                          // contador de solicitações
 
-    // ======================================================================
-    // MAIN + MENU PRINCIPAL
-    // ======================================================================
     public static void main(String[] args) {
         int opcao = 0;
 
@@ -80,18 +58,12 @@ public class MONITORIA{
         }
     }
 
-    // ======================================================================
-    // MÉTODOS UTILITÁRIOS (entrada de dados e validações)
-    // ======================================================================
-
-    /** Imprime um cabeçalho com linhas de "=". */
     static void cabecalho(String titulo) {
         System.out.println("\n====================================");
         System.out.println("       " + titulo);
         System.out.println("====================================");
     }
 
-    /** Verifica se o texto tem apenas dígitos (evita erro ao converter para int). */
     static boolean ehNumero(String texto) {
         if (texto.length() == 0 || texto.length() > 9) {
             return false;
@@ -105,7 +77,6 @@ public class MONITORIA{
         return true;
     }
 
-    /** Lê um número entre min e max. Repete até o usuário digitar algo válido. */
     static int lerOpcao(String mensagem, int min, int max) {
         while (true) {
             System.out.print(mensagem);
@@ -120,7 +91,6 @@ public class MONITORIA{
         }
     }
 
-    /** Lê um texto e não aceita vazio. */
     static String lerTexto(String mensagem) {
         while (true) {
             System.out.print(mensagem);
@@ -132,7 +102,6 @@ public class MONITORIA{
         }
     }
 
-    /** Lê uma hora no formato HH:MM (ex.: 14:00) e valida. */
     static String lerHora() {
         while (true) {
             String hora = lerTexto("Horário (formato HH:MM, ex.: 14:00): ");
@@ -143,7 +112,6 @@ public class MONITORIA{
         }
     }
 
-    /** Confere se o texto está no formato HH:MM. */
     static boolean horaValida(String hora) {
         if (hora.length() != 5 || hora.charAt(2) != ':') {
             return false;
@@ -156,7 +124,6 @@ public class MONITORIA{
         return Integer.parseInt(hh) <= 23 && Integer.parseInt(mm) <= 59;
     }
 
-    /** Verifica se um texto já existe nas primeiras 'qtd' posições do vetor. */
     static boolean jaExiste(String[] vetor, int qtd, String valor) {
         for (int i = 0; i < qtd; i++) {
             if (vetor[i].equalsIgnoreCase(valor)) {
@@ -166,11 +133,7 @@ public class MONITORIA{
         return false;
     }
 
-    // ======================================================================
-    // PARTE DO MONITOR
-    // ======================================================================
-
-    /** Fluxo completo do monitor: preencher, revisar, editar, confirmar ou cancelar. */
+    // Cadastro e edição de monitores
     static void cadastrarMonitor() {
         if (totalMonitores >= MAX_MONITORES) {
             System.out.println("\nLimite de monitores atingido! Não é possível cadastrar mais.");
@@ -245,10 +208,6 @@ public class MONITORIA{
         }
     }
 
-    /**
-     * Preenche o vetor 'destino' com as matérias do monitor (começando do zero,
-     * o que também serve para refazer a lista ao editar). Retorna a quantidade.
-     */
     static int cadastrarMaterias(String[] destino) {
         int qtd = 0;
         System.out.println("\n--- Matérias que deseja ministrar ---");
@@ -275,7 +234,6 @@ public class MONITORIA{
         return qtd;
     }
 
-    /** Preenche o vetor 'destino' com horários (dia + hora). Retorna a quantidade. */
     static int cadastrarHorarios(String[] destino) {
         int qtd = 0;
         System.out.println("\n--- Horários disponíveis ---");
@@ -308,7 +266,6 @@ public class MONITORIA{
         return qtd;
     }
 
-    /** Pergunta a modalidade do monitor: 1, 2 ou 3. */
     static int lerModalidadeMonitor() {
         System.out.println("\nModalidade das aulas:");
         System.out.println("1 - Presencial");
@@ -317,7 +274,6 @@ public class MONITORIA{
         return lerOpcao("Escolha uma opção: ", 1, 3);
     }
 
-    /** Mostra o resumo do cadastro do monitor. */
     static void mostrarResumoMonitor(String nome, String[] materias, int qtdMaterias,
                                      String[] horarios, int qtdHorarios, int modalidade) {
         cabecalho("RESUMO DO CADASTRO");
@@ -341,11 +297,7 @@ public class MONITORIA{
         System.out.println("====================================");
     }
 
-    // ======================================================================
-    // PARTE DO ALUNO
-    // ======================================================================
-
-    /** Fluxo completo do aluno: escolhas, resumo, edição, confirmação ou cancelamento. */
+    // Solicitação de monitoria pelo aluno
     static void cadastrarAluno() {
         if (totalSolicitacoes >= MAX_SOLICITACOES) {
             System.out.println("\nLimite de solicitações atingido! Não é possível registrar mais.");
@@ -434,10 +386,6 @@ public class MONITORIA{
         }
     }
 
-    /**
-     * Pergunta a matéria e procura monitores. Se não houver nenhum, avisa e
-     * deixa tentar outra matéria ou desistir (retorna null se desistir).
-     */
     static String escolherMateria() {
         int[] encontrados = new int[MAX_MONITORES];
         while (true) {
@@ -455,10 +403,6 @@ public class MONITORIA{
         }
     }
 
-    /**
-     * Percorre todos os monitores e guarda no vetor 'encontrados' o ÍNDICE de
-     * cada monitor que ministra a matéria. Retorna quantos foram achados.
-     */
     static int buscarMonitores(String materia, int[] encontrados) {
         int qtd = 0;
         for (int m = 0; m < totalMonitores; m++) {
@@ -470,7 +414,6 @@ public class MONITORIA{
         return qtd;
     }
 
-    /** Verifica, na matriz de matérias, se o monitor m ministra a matéria. */
     static boolean monitorTemMateria(int m, String materia) {
         for (int j = 0; j < monitorQtdMaterias[m]; j++) {
             if (monitorMaterias[m][j].equalsIgnoreCase(materia)) {
@@ -480,7 +423,6 @@ public class MONITORIA{
         return false;
     }
 
-    /** Lista os monitores da matéria e pede a escolha. Retorna o índice REAL do monitor. */
     static int escolherMonitor(String materia) {
         int[] encontrados = new int[MAX_MONITORES];
         int qtd = buscarMonitores(materia, encontrados);
@@ -499,7 +441,6 @@ public class MONITORIA{
         return encontrados[escolha - 1];   // converte posição da lista -> índice do monitor
     }
 
-    /** Junta os horários do monitor m em uma linha só, separados por " | ". */
     static String horariosEmTexto(int m) {
         String texto = "";
         for (int j = 0; j < monitorQtdHorarios[m]; j++) {
@@ -511,7 +452,6 @@ public class MONITORIA{
         return texto;
     }
 
-    /** Mostra os horários do monitor e pede um. Retorna a posição na matriz. */
     static int escolherHorario(int m) {
         System.out.println("\nHorários de " + monitorNomes[m] + ":");
         for (int j = 0; j < monitorQtdHorarios[m]; j++) {
@@ -521,10 +461,6 @@ public class MONITORIA{
         return escolha - 1;
     }
 
-    /**
-     * Escolha da modalidade respeitando o que o monitor oferece.
-     * Retorna 1 (Presencial) ou 2 (Online).
-     */
     static int escolherModalidade(int m) {
         int oferecida = monitorModalidade[m];
 
@@ -540,7 +476,6 @@ public class MONITORIA{
         return lerOpcao("Escolha a modalidade: ", 1, 2);
     }
 
-    /** Mostra o resumo da solicitação do aluno. */
     static void mostrarResumoAluno(String aluno, String materia, int monitor,
                                    int horario, int modalidade) {
         cabecalho("RESUMO DA MONITORIA");
@@ -558,9 +493,7 @@ public class MONITORIA{
         System.out.println("====================================");
     }
 
-    // ======================================================================
-    // RELATÓRIO FINAL (mostrado ao sair)
-    // ======================================================================
+    // Relatório exibido ao encerrar o programa
     static void mostrarRelatorioFinal() {
         cabecalho("RELATÓRIO DA SESSÃO");
         System.out.println("\nMonitores cadastrados: " + totalMonitores);
